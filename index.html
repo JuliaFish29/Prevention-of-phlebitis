@@ -1,0 +1,397 @@
+import base64
+
+# Define the HTML template with embedded styling tailored for a clinical standardized lesson plan.
+# Using a clean, professional dark green/teal nursing theme (#145A32) with a beautiful layout.
+html_content = """<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>急診新進護理人員預防靜脈炎標準化教案</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft JhengHei", "Segoe UI", sans-serif;
+            background-color: #f4f9f4;
+            color: #333333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        header {
+            border-bottom: 3px double #145A32;
+            padding-bottom: 20px;
+            margin-bottom: 35px;
+            text-align: center;
+        }
+        .main-title {
+            color: #145A32;
+            font-size: 26px;
+            font-weight: bold;
+            margin: 0 0 10px 0;
+            letter-spacing: 1px;
+        }
+        .subtitle {
+            color: #555555;
+            font-size: 16px;
+            margin: 0;
+        }
+        .badge-container {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+        }
+        .badge {
+            display: inline-block;
+            background-color: #D5F5E3;
+            color: #145A32;
+            padding: 6px 14px;
+            font-size: 13px;
+            font-weight: bold;
+            border-radius: 20px;
+            margin: 5px;
+        }
+        .badge.alert {
+            background-color: #FADBD8;
+            color: #900C3F;
+        }
+        h2 {
+            color: #145A32;
+            font-size: 18px;
+            border-left: 5px solid #145A32;
+            padding-left: 12px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid #dddddd;
+            padding: 12px 15px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #196F3D;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 15px;
+        }
+        tr:nth-child(even) td {
+            background-color: #fdfdfd;
+        }
+        .summary-table td:first-child {
+            font-weight: bold;
+            width: 18%;
+            background-color: #f4f9f4;
+            color: #145A32;
+        }
+        .summary-table td:nth-child(2) {
+            width: 45%;
+        }
+        .ksa-table td:first-child {
+            font-weight: bold;
+            width: 22%;
+            background-color: #D5F5E3;
+            color: #145A32;
+        }
+        .ksa-table td:last-child {
+            width: 25%;
+        }
+        .details-table th {
+            text-align: center;
+        }
+        .details-table td {
+            line-height: 1.5;
+        }
+        .details-table td:nth-child(1), 
+        .details-table td:nth-child(2),
+        .details-table td:nth-child(7) {
+            text-align: center;
+        }
+        .time-col { font-weight: bold; width: 8%; color: #145A32; }
+        .topic-col { font-weight: bold; width: 15%; }
+        .content-col { width: 28%; }
+        .strategy-col { width: 18%; font-size: 13px; color: #444444; }
+        .blindspot-col { 
+            width: 20%; 
+            background-color: #FFF5F5 !important; 
+            color: #900C3F; 
+            font-size: 13px;
+            border: 1px solid #FADBD8;
+        }
+        .blindspot-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: block;
+            color: #BA1A1A;
+        }
+        .tools-col { width: 15%; font-size: 13px; }
+        .ksa-col { width: 8%; font-size: 13px; }
+        
+        .footer-note {
+            margin-top: 50px;
+            font-size: 12px;
+            color: #888888;
+            text-align: center;
+            border-top: 1px solid #eeeeee;
+            padding-top: 15px;
+        }
+        ul, ol {
+            margin: 0;
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1 class="main-title">急診新進護理師(N0)標準化教案：預防靜脈炎實戰課程</h1>
+        <p class="subtitle">運用啟發式教學、實證護理(EBN)與真實臨床情境設計</p>
+        <div class="badge-container">
+            <span class="badge">授課時間：45分鐘</span>
+            <span class="badge">臨床教學經驗：8年資深護師設計</span>
+            <span class="badge alert">焦點：臨床盲點與易錯區全解析</span>
+        </div>
+    </header>
+
+    <h2>一、教案基本大綱 (Summary)</h2>
+    <table class="summary-table">
+        <thead>
+            <tr>
+                <th>核心項目</th>
+                <th>內容說明</th>
+                <th>設計備註</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>授課對象</td>
+                <td>N0 新進護理師 (急診單位)</td>
+                <td>著重急診高流速、緊急給藥環境之特殊性。</td>
+            </tr>
+            <tr>
+                <td>授課時間</td>
+                <td>45 分鐘</td>
+                <td>精準、高強度實戰導向。</td>
+            </tr>
+            <tr>
+                <td>教學策略</td>
+                <td>啟發式教學、實證護理實踐 (EBN)、真實臨床情境模擬 (Scenario-based)</td>
+                <td>翻轉傳統講授，以臨床盲點引導思考與自省。</td>
+            </tr>
+            <tr>
+                <td>先備知識</td>
+                <td>
+                    <ol>
+                        <li>基本解剖生理學（周邊靜脈血管構造）</li>
+                        <li>基礎無菌技術與注射技術</li>
+                        <li>常用靜脈藥物基本劑量與藥效</li>
+                    </ol>
+                </td>
+                <td>學員應於課前完成此基礎知識複習。</td>
+            </tr>
+            <tr>
+                <td>教案規範基準</td>
+                <td>資深臨床護理教師精準編製</td>
+                <td>結合實證護理臨床指引 (INS 2024最新周邊靜脈留置規範)。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>二、核心教學目標 - KSA 指標對應表 (Objectives)</h2>
+    <table class="ksa-table">
+        <thead>
+            <tr>
+                <th>維度 (Dimension)</th>
+                <th>具體學習目標 (Learning Objectives)</th>
+                <th>評量方式 (Evaluation Method)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>K - 知識 (Knowledge)</td>
+                <td>
+                    <ol>
+                        <li>能準確說出INS指引中靜脈炎的四個分級定義與臨床表徵。</li>
+                        <li>能列舉急診常見高危險滲漏與化學性靜脈炎藥物(如高濃度KCL、Amiodarone、Mannitol)。</li>
+                        <li>能理解留置針線徑(Gauge)與血管流速的實證匹配關係。</li>
+                    </ol>
+                </td>
+                <td>口頭問答、隨堂情境選擇題測驗</td>
+            </tr>
+            <tr>
+                <td>S - 技能 (Skill)</td>
+                <td>
+                    <ol>
+                        <li>能在急診情境下正確執行「由遠端至近端」的血管評估與無菌留置針置入。</li>
+                        <li>面對不同屬性藥物能精確調配稀釋濃度並掌握正確沖管(Flush)時機。</li>
+                        <li>當發生靜脈炎徵兆時，能熟練執行標準移除、冷熱敷處置及完整病歷紀錄。</li>
+                    </ol>
+                </td>
+                <td>臨床情境OSCE、技術考核演練</td>
+            </tr>
+            <tr>
+                <td>A - 態度 (Attitude)</td>
+                <td>
+                    <ol>
+                        <li>培養「主動評估、預防勝於治療」的急診護理安全思維。</li>
+                        <li>在高壓、快節奏的急診環境中，仍堅持落實無菌操作，不因「求快」而妥協病人安全。</li>
+                        <li>面對病人主訴注射部位不適時，展現高度同理心並立即處置，不推諉為正常現象。</li>
+                    </ol>
+                </td>
+                <td>臨床行為觀察、小組同儕互評</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>三、45分鐘課程詳細流程與臨床盲點 (Details)</h2>
+    <table class="details-table">
+        <thead>
+            <tr>
+                <th class="time-col">時間</th>
+                <th class="topic-col">單元主題</th>
+                <th class="content-col">教學內容與實證步驟</th>
+                <th class="strategy-col">教學策略與互動設計</th>
+                <th class="blindspot-col">臨床盲點與易錯區 (Critical!)</th>
+                <th class="tools-col">教具/設備</th>
+                <th class="ksa-col">KSA對應</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="time-col">5 mins</td>
+                <td class="topic-col">一、破冰與真實急診情境引導</td>
+                <td class="content-col">
+                    1. 引入急診真實個案：交班時發現剛從急診轉上病房的患者，留置針周圍紅腫熱痛、呈條索狀(靜脈炎Grade 3)。<br><br>
+                    2. 提問引導：這會帶給病人什麼痛苦？增加多少醫療成本？急診端漏掉了什麼？
+                </td>
+                <td class="strategy-col">
+                    <strong>【啟發式思維】</strong><br>
+                    利用不完美個案反思，引發內在學習動機。避免直接傳統條列式說教。
+                </td>
+                <td class="blindspot-col">
+                    <span class="blindspot-title">⚠️ 常見盲點：</span>
+                    新進人員常有「急診只要把針打上、藥灌進去，當下沒漏就好」的偏差觀念，容易忽視續發性靜脈炎對病人造成的後續傷害。
+                </td>
+                <td class="tools-col">教學投影片、病患留置針紅腫實照圖</td>
+                <td class="ksa-col">A-1, A-2</td>
+            </tr>
+            <tr>
+                <td class="time-col">10 mins</td>
+                <td class="topic-col">二、知己知彼：靜脈炎成因與實證指引</td>
+                <td class="content-col">
+                    1. 解析三大靜脈炎：<br>
+                    - <strong>機械性</strong>：針頭晃動、關節處留置、針頭過粗。<br>
+                    - <strong>化學性</strong>：高滲透壓、酸鹼值極端藥物(急診常開D10W, Amiodarone)。<br>
+                    - <strong>細菌性</strong>：無菌消毒未待乾、緊急置入未落實無菌。<br><br>
+                    2. 講解 INS 最新分級與臨床評估指標。
+                </td>
+                <td class="strategy-col">
+                    <strong>【實證護理互動】</strong><br>
+                    發放藥物小卡(如KCL、Mannitol)，請學員限時分類哪些是化學性靜脈炎的高危險群。
+                </td>
+                <td class="blindspot-col">
+                    <span class="blindspot-title">⚠️ 臨床易錯區：</span>
+                    1. 為了確保輸液順暢，盲目選擇20G大針，卻打在細小血管，導致嚴重的機械性摩擦。<br>
+                    2. 趕時間時，消毒液未乾(未達30秒)就直接一針扎入，將外皮細菌帶入血管，且未乾的消毒劑會加劇局部化學刺激。
+                </td>
+                <td class="tools-col">高危藥物小卡、INS分級圖卡</td>
+                <td class="ksa-col">K-1, K-2, K-3</td>
+            </tr>
+            <tr>
+                <td class="time-col">15 mins</td>
+                <td class="topic-col">三、防患未然：急診高風險留置針實戰技巧</td>
+                <td class="content-col">
+                    1. <strong>血管與針具黃金匹配</strong>：實證指出「應選擇能滿足治療需要的最小號針頭」。<br>
+                    2. <strong>避開急診地雷區</strong>：優先選擇前臂，嚴禁在24小時內重複扎針的遠端血管。<br>
+                    3. <strong>固定技術</strong>：改良式H型固定法，減少針頭在血管內的微幅晃動。<br>
+                    4. <strong>急診給藥沖管(Flush)三部曲</strong>：落實 SASH 原則應用。
+                </td>
+                <td class="strategy-col">
+                    <strong>【真實情境模擬】</strong><br>
+                    現場備有模擬手臂與不同號數留置針(24G-18G)，讓學員實際挑選血管並執行固定法演練。
+                </td>
+                <td class="blindspot-col">
+                    <span class="blindspot-title">⚠️ 臨床易錯區：</span>
+                    1. 貪圖方便選用手肘窩(AC)關節處，病人手臂屈伸使針頭反覆摩擦血管壁，2-3小時即演變成機械性靜脈炎。<br>
+                    2. 沖管時速度過快、壓力過大(直接快推)，強力水流直接衝擊並破壞脆弱的血管內皮。
+                </td>
+                <td class="tools-col">高級模擬手臂、各型號留置針、3M敷料、沖管針筒</td>
+                <td class="ksa-col">S-1, S-2</td>
+            </tr>
+            <tr>
+                <td class="time-col">10 mins</td>
+                <td class="topic-col">四、危機處理：靜脈炎發生時的標準處置流程</td>
+                <td class="content-col">
+                    1. 停止輸液、立即移除留置針之決策關鍵點。<br>
+                    2. 留置針拔除後的局部護理(壓迫止血與敷料選擇)。<br>
+                    3. <strong>實證冷熱敷指引</strong>：高滲透壓漏出(如Mannitol)早期熱敷促進吸收；外漏初期冷敷減少發炎反應。<br>
+                    4. 異常事件通報與完整護理紀錄(記錄紅腫範圍、Grade分級)。
+                </td>
+                <td class="strategy-col">
+                    <strong>【小組情境拆解】</strong><br>
+                    給予小組一張「急診病人主訴注射處疼痛，皮膚發紅2公分」的交班單，要求5分鐘內口頭演練標準處置及護理紀錄書寫。
+                </td>
+                <td class="blindspot-col">
+                    <span class="blindspot-title">⚠️ 臨床易錯區：</span>
+                    1. 發現發紅時捨不得拔針，想說「只剩這瓶藥，滴完再拔」，導致靜脈炎迅速惡化成蜂窩性組織炎。<br>
+                    2. 紀錄含糊，僅寫「傷口紅腫，已移除」，未註明靜脈炎分級與具體處置(如範圍、冷熱敷)，造成後續病房照護斷層。
+                </td>
+                <td class="tools-col">情境交班單、護理紀錄範本、冷熱敷包說明</td>
+                <td class="ksa-col">S-3, A-3</td>
+            </tr>
+            <tr>
+                <td class="time-col">5 mins</td>
+                <td class="topic-col">五、總結、課後反思與隨堂測驗</td>
+                <td class="content-col">
+                    1. <strong>重點回顧口訣化</strong>：針具要小、血管要好、消毒要乾、固定要牢。<br>
+                    2. 滿意度與學習效益評量(3題臨床情境選擇題QA)。<br>
+                    3. 教師給予正面回饋，強調新進人員在急診病人安全守門人的關鍵角色。
+                </td>
+                <td class="strategy-col">
+                    <strong>【啟發式總結】</strong><br>
+                    每位學員用一句話分享今天學到「最深刻、最想回去修正」的臨床習慣是什麼。
+                </td>
+                <td class="blindspot-col">
+                    <span class="blindspot-title">⚠️ 常見盲點：</span>
+                    學員常在考完試後就切換回舊習慣。護理教師需安排後續臨床實地稽核(Audit)以確保行為移轉。
+                </td>
+                <td class="tools-col">QR Code線上問卷、隨堂測驗題</td>
+                <td class="ksa-col">K-1, S-1, A-1</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="footer-note">
+        本教案專為急診單位新進護理師(N0)設計 • 旨在透過啟發式與實證護理提升臨床病人安全，嚴格禁止未經授權之商業翻印。
+    </div>
+</div>
+
+</body>
+</html>
+"""
+
+# Save the web ready HTML file
+file_name = "急診新進護理人員_預防靜脈炎標準化教案.html"
+with open(file_name, "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print(f"HTML file successfully created: {file_name}")
